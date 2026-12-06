@@ -1,0 +1,424 @@
+---
+import { PROFILE, SIGNAL_TWEETS, type SignalTweet } from '../data/site';
+
+type FilterKey = 'all' | 'hardware' | 'ai-devrel' | 'incentives';
+
+interface FilterOption {
+  key: FilterKey;
+  label: string;
+  count: number;
+}
+
+const filters: FilterOption[] = [
+  { key: 'all', label: 'ALL', count: SIGNAL_TWEETS.length },
+  {
+    key: 'hardware',
+    label: 'HARDWARE',
+    count: SIGNAL_TWEETS.filter((t) => t.category === 'hardware').length,
+  },
+  {
+    key: 'ai-devrel',
+    label: 'AI & DEVREL',
+    count: SIGNAL_TWEETS.filter((t) => t.category === 'ai-devrel').length,
+  },
+  {
+    key: 'incentives',
+    label: 'INCENTIVES',
+    count: SIGNAL_TWEETS.filter((t) => t.category === 'incentives').length,
+  },
+];
+---
+
+<section id="signals" class="section" aria-labelledby="signals-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">
+          <span class="sheet-code">SHEET 06</span>
+          <span>SIGNAL LOG // X FEED</span>
+        </div>
+        <h2 id="signals-heading" class="section-title">Transmissions from @spacemandev</h2>
+      </div>
+      <div class="section-meta signals-meta">
+        <span>Field notes, hardware drops &amp; agentic dispatches.</span>
+        <a
+          class="signals-follow"
+          href={PROFILE.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Follow @spacemandev on X ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="signals-toolbar" role="toolbar" aria-label="Filter transmissions by category">
+      <div class="signals-pills">
+        {
+          filters.map((filter, index) => (
+            <button
+              type="button"
+              class:list={['filter-pill', index === 0 && 'is-active']}
+              data-signal-filter={filter.key}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <span>{filter.label}</span>
+              <span class="filter-count">{filter.count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="signals-readout" aria-live="polite">
+        <span class="readout-dot" aria-hidden="true" />
+        <span data-signal-count>
+          SHOWING {SIGNAL_TWEETS.length} / {SIGNAL_TWEETS.length} LOGS
+        </span>
+      </div>
+    </div>
+
+    <div class="signals-grid" data-signals-grid>
+      {
+        SIGNAL_TWEETS.map((tweet: SignalTweet) => (
+          <article
+            class="bp-panel bp-panel--interactive signal-card"
+            data-signal-card
+            data-category={tweet.category}
+          >
+            <header class="signal-card__header">
+              <time class="signal-date" datetime={tweet.date}>
+                <span class="signal-prompt" aria-hidden="true">&gt;</span>
+                {tweet.date}
+              </time>
+            </header>
+
+            <div class="signal-card__body">
+              <p class="signal-text">{tweet.text}</p>
+
+              {tweet.mediaThumb && (
+                <a
+                  class="signal-thumb"
+                  href={tweet.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open attached media on X"
+                >
+                  <img
+                    src={tweet.mediaThumb}
+                    alt="Attached media preview from @spacemandev post"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              )}
+            </div>
+
+            <footer class="signal-card__footer">
+              <div class="signal-metrics" aria-label="Post engagement metrics">
+                <span title="Likes">♥ {tweet.metrics.likes}</span>
+                {typeof tweet.metrics.retweets === 'number' && (
+                  <span title="Reposts">↻ {tweet.metrics.retweets}</span>
+                )}
+                <span title="Views">◉ {tweet.metrics.views}</span>
+              </div>
+
+              <a
+                class="signal-link"
+                href={tweet.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open post on X ↗
+              </a>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('signals');
+  if (section) {
+    const buttons = Array.from(
+      section.querySelectorAll<HTMLButtonElement>('[data-signal-filter]')
+    );
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-signal-card]'));
+    const countEl = section.querySelector<HTMLElement>('[data-signal-count]');
+    const total = cards.length;
+
+    const applyFilter = (selected: string): void => {
+      let visible = 0;
+
+      for (const card of cards) {
+        const matches = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+
+      for (const btn of buttons) {
+        const active = btn.dataset.signalFilter === selected;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+
+      if (countEl) {
+        countEl.textContent = `SHOWING ${visible} / ${total} LOGS`;
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.signalFilter ?? 'all';
+        applyFilter(filter);
+      });
+    }
+  }
+</script>
+
+<style>
+  .signals-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .signals-follow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--emerald);
+    border-bottom: 1px dashed rgba(110, 231, 183, 0.45);
+    padding-bottom: 0.1rem;
+  }
+
+  .signals-follow:hover {
+    color: var(--emerald-bright);
+    border-bottom-color: var(--emerald-bright);
+  }
+
+  .signals-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .signals-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--slate-300);
+    background: rgba(19, 25, 30, 0.85);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--border-strong);
+    color: var(--slate-100);
+    background: var(--bg-elevated);
+  }
+
+  .filter-pill.is-active {
+    color: var(--emerald-bright);
+    background: var(--emerald-tint-strong);
+    border-color: var(--emerald);
+    box-shadow: 0 0 14px rgba(110, 231, 183, 0.14);
+  }
+
+  .filter-count {
+    font-size: 0.68rem;
+    color: var(--slate-500);
+  }
+
+  .filter-pill.is-active .filter-count {
+    color: var(--emerald);
+  }
+
+  .signals-readout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--slate-500);
+  }
+
+  .readout-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald-glow);
+  }
+
+  .signals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .signal-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .signal-card[hidden] {
+    display: none;
+  }
+
+  .signal-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.62rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(13, 17, 20, 0.72);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .signal-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--slate-300);
+    letter-spacing: 0.05em;
+  }
+
+  .signal-prompt {
+    color: var(--emerald);
+    font-weight: 600;
+  }
+
+  .signal-cat {
+    padding: 0.14rem 0.45rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--border-subtle);
+    background: rgba(41, 53, 66, 0.55);
+    color: var(--slate-300);
+  }
+
+  .signal-cat--hardware {
+    color: var(--emerald-bright);
+    background: var(--emerald-tint);
+    border-color: rgba(110, 231, 183, 0.34);
+  }
+
+  .signal-cat--ai-devrel {
+    color: var(--cyan-muted);
+    background: rgba(125, 211, 252, 0.09);
+    border-color: rgba(125, 211, 252, 0.3);
+  }
+
+  .signal-cat--incentives {
+    color: var(--amber-muted);
+    background: rgba(230, 198, 135, 0.09);
+    border-color: rgba(230, 198, 135, 0.3);
+  }
+
+  .signal-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.05rem 1.05rem 1rem;
+    flex: 1;
+  }
+
+  .signal-text {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.62;
+    color: var(--slate-200);
+    white-space: pre-line;
+  }
+
+  .signal-thumb {
+    display: block;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    background: var(--bg-void);
+  }
+
+  .signal-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 220ms ease, filter 220ms ease;
+  }
+
+  .signal-thumb:hover img {
+    transform: scale(1.02);
+    filter: brightness(1.06);
+  }
+
+  .signal-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    padding: 0.68rem 1rem;
+    border-top: 1px dashed var(--border-subtle);
+    background: rgba(13, 17, 20, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .signal-metrics {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--slate-400);
+  }
+
+  .signal-link {
+    color: var(--emerald);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .signal-link:hover {
+    color: var(--emerald-bright);
+  }
+
+  @media (max-width: 1040px) {
+    .signals-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .signals-meta {
+      align-items: flex-start;
+    }
+
+    .signals-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TerminalNav from '../components/TerminalNav.astro';
+import HeroTerminal from '../components/HeroTerminal.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import MediaReel from '../components/MediaReel.astro';
+import SideLab from '../components/SideLab.astro';
+import InterestsFocus from '../components/InterestsFocus.astro';
+import ExperienceLog from '../components/ExperienceLog.astro';
+import SignalsFeed from '../components/SignalsFeed.astro';
+import FooterColophon from '../components/FooterColophon.astro';
+import MediaModal from '../components/MediaModal.astro';
+---
+
+<BaseLayout>
+  <TerminalNav />
+  <main id="top">
+    <HeroTerminal />
+    <FeaturedWork />
+    <MediaReel />
+    <SideLab />
+    <InterestsFocus />
+    <ExperienceLog />
+    <SignalsFeed />
+  </main>
+  <FooterColophon />
+  <MediaModal />
+</BaseLayout>

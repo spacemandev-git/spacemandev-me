@@ -1,0 +1,193 @@
+---
+import { PROFILE } from '../data/site';
+---
+
+<header class="terminal-nav" id="site-nav">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#top" class="nav-brand" aria-label="spacemandev home">
+        <span class="brand-user">{PROFILE.handle}</span><span class="brand-at">@me</span><span class="brand-sep">:~$</span>
+      </a>
+      <span class="nav-status" aria-label="Status: Online in Chicago">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">ONLINE // CHI</span>
+      </span>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-socials" aria-label="External profiles">
+        <a
+          href={PROFILE.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-chip"
+          aria-label="X profile @spacemandev"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+          <span class="social-label">@spacemandev</span>
+        </a>
+        <a
+          href={PROFILE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-chip"
+          aria-label="GitHub profile spacemandev-git"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span class="social-label">spacemandev-git</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .terminal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 17, 20, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--slate-100);
+    white-space: nowrap;
+  }
+
+  .nav-brand:hover {
+    color: var(--emerald-bright);
+  }
+
+  .brand-user {
+    color: var(--emerald);
+  }
+
+  .brand-at {
+    color: var(--slate-400);
+  }
+
+  .brand-sep {
+    color: var(--slate-500);
+  }
+
+  .nav-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.16rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--slate-400);
+    background: rgba(19, 25, 30, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald-glow);
+    flex-shrink: 0;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .social-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.3rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--slate-300);
+    background: rgba(26, 34, 41, 0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    white-space: nowrap;
+  }
+
+  .social-chip:hover {
+    color: var(--emerald-bright);
+    border-color: var(--border-strong);
+    background: var(--emerald-tint);
+  }
+
+  @media (max-width: 640px) {
+    .social-label {
+      display: none;
+    }
+
+    .social-chip {
+      padding: 0.38rem 0.48rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav-status {
+      display: none;
+    }
+
+    .nav-brand {
+      font-size: 0.84rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot {
+      animation: none;
+    }
+  }
+</style>

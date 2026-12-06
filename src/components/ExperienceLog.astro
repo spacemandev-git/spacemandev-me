@@ -1,0 +1,216 @@
+---
+import { EXPERIENCE, type ExperienceEntry } from '../data/site';
+---
+
+<section id="career" class="section" aria-labelledby="career-heading">
+  <div class="container">
+    <header class="section-header">
+      <div>
+        <div class="section-kicker">
+          <span class="sheet-code">SHEET 05</span>
+          <span>SERVICE RECORD // TIMELINE</span>
+        </div>
+        <h2 id="career-heading" class="section-title">Experience &amp; Past Roles</h2>
+      </div>
+      <p class="section-meta">
+        From decentralized identity architecture and crosschain developer advocacy to AI DevRel &amp; hardware.
+      </p>
+    </header>
+
+    <div class="timeline" role="list">
+      {
+        EXPERIENCE.map((entry: ExperienceEntry) => (
+          <article class:list={['bp-panel', 'bp-panel--interactive', 'exp-card', { 'exp-card--current': entry.current }]} role="listitem">
+            <div class="exp-rail" aria-hidden="true">
+              <span class="exp-node" />
+              <span class="exp-line" />
+            </div>
+
+            <div class="exp-content">
+              <div class="exp-top">
+                <div class="exp-id-group">
+                  <span class="exp-code">{entry.code}</span>
+                  {entry.current && <span class="exp-active-pill">ACTIVE</span>}
+                </div>
+                <div class="exp-period">
+                  <span>{entry.period}</span>
+                  {entry.duration && <span class="exp-duration">· {entry.duration}</span>}
+                </div>
+              </div>
+
+              <div class="exp-headline">
+                <h3 class="exp-role">{entry.role}</h3>
+                <div class="exp-org-row">
+                  <span class="exp-org">{entry.org}</span>
+                  <span class="exp-sep" aria-hidden="true">//</span>
+                  <span class="exp-loc">{entry.location}</span>
+                </div>
+              </div>
+
+              <p class="exp-summary">{entry.summary}</p>
+
+              <div class="tag-row">
+                {entry.tags.map((tag) => (
+                  <span class:list={['tag', { 'tag--emerald': Boolean(entry.current) && tag === entry.tags[0] }]}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .exp-card {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+  }
+
+  .exp-card--current {
+    border-color: rgba(110, 231, 183, 0.34);
+  }
+
+  .exp-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.25rem;
+  }
+
+  .exp-node {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg-base);
+    border: 2px solid var(--slate-500);
+    flex-shrink: 0;
+  }
+
+  .exp-card--current .exp-node {
+    background: var(--emerald);
+    border-color: var(--emerald-bright);
+    box-shadow: 0 0 10px var(--emerald-glow);
+  }
+
+  .exp-line {
+    width: 1px;
+    flex: 1;
+    margin-top: 0.45rem;
+    background: linear-gradient(to bottom, var(--border-default), transparent);
+  }
+
+  .exp-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .exp-id-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .exp-code {
+    color: var(--slate-500);
+  }
+
+  .exp-active-pill {
+    padding: 0.1rem 0.42rem;
+    font-size: 0.64rem;
+    color: var(--emerald-bright);
+    background: var(--emerald-tint);
+    border: 1px solid rgba(110, 231, 183, 0.32);
+    border-radius: var(--radius-xs);
+  }
+
+  .exp-period {
+    color: var(--slate-400);
+  }
+
+  .exp-duration {
+    color: var(--slate-500);
+    margin-left: 0.25rem;
+  }
+
+  .exp-headline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .exp-role {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--slate-100);
+    line-height: 1.22;
+  }
+
+  .exp-org-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .exp-org {
+    color: var(--emerald);
+    font-weight: 500;
+  }
+
+  .exp-sep {
+    color: var(--slate-600);
+  }
+
+  .exp-loc {
+    color: var(--slate-400);
+  }
+
+  .exp-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--slate-300);
+    max-width: 78ch;
+  }
+
+  @media (max-width: 600px) {
+    .exp-card {
+      grid-template-columns: 1fr;
+      padding: 1.1rem;
+    }
+
+    .exp-rail {
+      display: none;
+    }
+  }
+</style>
