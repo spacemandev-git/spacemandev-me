@@ -1,16 +1,9 @@
 ---
 import '../styles/global.css';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = 'spacemandev // decentralized incentives · hardware badges · game design',
-  description = 'Personal blueprint & field log of spacemandev (Dev Bharel) — Solana Foundation AI DevRel, OnionDAO Architect, Solana Tech Badges (Breakpoint, DEF CON, OnionDAO), board games, TTRPGs, and FPV drones.',
-} = Astro.props;
-
+const title = 'spacemandev';
+const description =
+  'Dev Bharel (spacemandev) — AI DevRel at Solana Foundation, Onion Architect at Onion DAO, hardware badges and game design.';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -20,29 +13,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d1114" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://spacemandev.me/media/bp-badge-explainer-poster.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@spacemandev" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-
-    <!-- Google Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     <title>{title}</title>
   </head>
   <body>

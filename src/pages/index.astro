@@ -1,28 +1,217 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TerminalNav from '../components/TerminalNav.astro';
-import HeroTerminal from '../components/HeroTerminal.astro';
-import FeaturedWork from '../components/FeaturedWork.astro';
-import MediaReel from '../components/MediaReel.astro';
-import SideLab from '../components/SideLab.astro';
-import InterestsFocus from '../components/InterestsFocus.astro';
-import ExperienceLog from '../components/ExperienceLog.astro';
-import SignalsFeed from '../components/SignalsFeed.astro';
-import FooterColophon from '../components/FooterColophon.astro';
-import MediaModal from '../components/MediaModal.astro';
+import Illustration from '../components/BlueprintIllustration.astro';
+
+const links = [
+  { label: 'X', href: 'https://x.com/spacemandev' },
+  { label: 'GitHub', href: 'https://github.com/spacemandev-git' },
+  { label: 'Onion DAO', href: 'https://oniondao.dev' },
+];
+
+const work = [
+  {
+    title: 'Solana Foundation — AI DevRel',
+    year: '2026',
+    summary:
+      'Helping builders ship autonomous agents, x402 payments and MCP workflows on Solana. Built Solana OS (ESP32-C5 / Lua 5.5) for the Breakpoint 2026 Tech Badge.',
+    video: '/media/bp-badge-explainer.mp4#t=1',
+    poster: '/media/bp-badge-explainer-poster.jpg',
+    links: [
+      { label: 'Breakpoint badge', href: 'https://solana.com/breakpoint/badge' },
+      { label: 'solana-os', href: 'https://github.com/solana-foundation/solana-os' },
+    ],
+  },
+  {
+    title: 'Onion DAO',
+    year: '2025–2026',
+    summary:
+      'A month-long Chicago frontier-tech festival across hardware, AI, cybersecurity and blockchain — plus an open-source ESP32-S3 attendee badge.',
+    video: '/media/onion-recap-2026.mp4',
+    poster: '/media/onion-recap-2026-poster.jpg',
+    links: [
+      { label: 'oniondao.dev', href: 'https://oniondao.dev' },
+      { label: 'oniondao-badge', href: 'https://github.com/OnionDAO-git/oniondao-badge' },
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: 'Risk Legacy for Foundry VTT',
+    summary: 'Rules-enforced Risk Legacy campaigns with persistent scars and LLM bots.',
+    href: 'https://github.com/spacemandev-git/fvtt-risklegacy-v5',
+    art: 'risk-legacy',
+  },
+  {
+    title: 'RuneSchool Agent Harness',
+    summary: 'Run LLM agents in persistent multiplayer worlds to test economics and deception.',
+    href: 'https://github.com/spacemandev-git/runeschool-harness',
+    art: 'runeschool',
+  },
+  {
+    title: 'Stinky Onions',
+    summary: 'Futarchy simulation game with an LLM Game Master, plus a Solana pooling program.',
+    href: 'https://github.com/spacemandev-git/stinky-onions',
+    art: 'futarchy',
+  },
+] as const;
+
+const media = [
+  { title: 'Did you get your badge yet?', note: 'Breakpoint 2026 badge teaser', date: 'Nov 2026', video: '/media/bp-badge-hype.mp4', poster: '/media/bp-badge-hype-poster.jpg', href: 'https://x.com/solana_devs/status/2121588005085323560' },
+  { title: 'Tech Badges open at Breakpoint', note: 'Solana DevRel booth after opening ceremonies', date: 'Nov 2026', video: '/media/bp-badge-opening.mp4', poster: '/media/bp-badge-opening-poster.jpg', href: 'https://x.com/spacemandev/status/2122267870037995809' },
+  { title: 'Hardware kits @ Intelligence Summit', note: 'Programmable ESP32 kits for builders in London', date: 'Nov 2026', image: '/media/bp-hardware-kits.jpg', href: 'https://x.com/spacemandev/status/2121201354710671814' },
+  { title: 'Onion DAO badge demo', note: 'Secure element, Sub-GHz RF and audio mods', date: 'Jun 2026', video: '/media/onion-badge-demo.mp4', poster: '/media/onion-badge-demo-poster.jpg', href: 'https://x.com/oniondao_/status/2066551411152707639' },
+  { title: 'Badge-controlled RC balloon', note: 'A community member hacking the Onion DAO badge', date: 'Jun 2026', video: '/media/onion-balloon-badge.mp4', poster: '/media/onion-balloon-badge-poster.jpg', href: 'https://x.com/oniondao_/status/2063045714100269239' },
+  { title: 'Onion DAO badge assembly', note: 'ESP32-S3, secure element, sub-GHz, speaker/mic', date: 'May 2026', image: '/media/onion-badge-photo-1.jpg', href: 'https://x.com/oniondao_/status/2058250556834009395' },
+];
+
+const interests = [
+  { title: 'Decentralized incentives', summary: 'Futarchy, x402 payments, sovereign agents and on-chain games — coordination without gatekeepers.', art: 'incentives' },
+  { title: 'Game design', summary: 'Treating conferences, communities and protocols like playable systems.', art: 'game-design' },
+  { title: 'Board games & tabletop RPGs', summary: 'Legacy campaigns, Savage Worlds and Foundry VTT with AI bots.', art: 'tabletop' },
+  { title: 'FPV drones & hardware', summary: 'Flying quads, drone racing at Onion DAO, custom PCBs and sub-GHz radios.', art: 'fpv-drone' },
+] as const;
+
+const tweets = [
+  { date: 'Dec 4, 2026', text: 'In terms of AI projects on Solana, my two favorite ones right now are @LyberAI and @openappsxyz as I think permissionless routing and sovereign AI agents are some of the most aligned solana x ai narratives out there.', stats: '47 likes · 3.4K views', href: 'https://x.com/spacemandev/status/2128812019293798739' },
+  { date: 'Oct 28, 2026', text: 'I have sooooo much in store for you this breakpoint ;) Sync with other badges to collect your breakpoint yearbook · Build and share apps · Go on quests and collect Hitchhikers Guide to Solana packs · Win prizes!', stats: '89 likes · 5.3K views', href: 'https://x.com/spacemandev/status/2115503842339295472' },
+  { date: 'Sep 1, 2026', text: 'Want to send your AI Agents to School in RuneScape? Spend the day designing and building agent harnesses, then run them in AI vs. AI, AI vs. human, and mixed scenarios. Test economic scenarios, deception, world models, all against other people’s agents in real time!', stats: '37 likes · 16.8K views', href: 'https://x.com/spacemandev/status/2094609799543738762', image: '/media/runeschool-poster.jpg' },
+  { date: 'Aug 7, 2026', text: 'if you’re not writing #defcon badge software at 1 am before the conference starts, are you even living the life? come grab @solana badges from the Cryptocurrency Village tomorrow if you’re at Defcon. I cooked up some magic for you ;)', stats: '44 likes · 82.5K views', href: 'https://x.com/spacemandev/status/2085636930197188721' },
+  { date: 'Jul 29, 2026', text: 'Not enough people know about the Solana MCP server and that’s probably one of the most underrated pieces of dev tooling in the ecosystem right now. i’ve been using it on my own projects and it’s a huge boost because it indexes tons of best in class code repos and docs.', stats: '91 likes · 5.2K views', href: 'https://x.com/spacemandev/status/2082293129881784496' },
+  { date: 'Mar 24, 2026', text: 'I’m excited to announce I started at @SolanaFndn as new Developer Relations Engineer, specifically focusing on AI. How the role is transforming in the age of AI and why Solana is the best place to build agentic applications that make use of blockchains.', stats: '334 likes · 24.6K views', href: 'https://x.com/spacemandev/status/2036539704846266833' },
+];
+
+const experience = [
+  { role: 'Developer Relations Engineer, AI', org: 'Solana Foundation', period: '2026 – now' },
+  { role: 'Onion Architect', org: 'Onion DAO', period: '2025 – now' },
+  { role: 'Technical DevRel', org: 'Anagram', period: '2023 – 2024' },
+  { role: 'Developer Advocate', org: 'Jump Crypto', period: '2022 – 2023' },
+  { role: 'Software Architect', org: 'GlobaliD', period: '2020 – 2021' },
+];
 ---
 
 <BaseLayout>
-  <TerminalNav />
-  <main id="top">
-    <HeroTerminal />
-    <FeaturedWork />
-    <MediaReel />
-    <SideLab />
-    <InterestsFocus />
-    <ExperienceLog />
-    <SignalsFeed />
+  <main>
+    <header class="intro">
+      <img src="/media/avatar.jpg" alt="" width="72" height="72" />
+      <div>
+        <h1>spacemandev</h1>
+        <p class="muted">Dev Bharel · Chicago</p>
+      </div>
+    </header>
+
+    <p>
+      AI Developer Relations at Solana Foundation and Onion Architect at Onion DAO. Into decentralized
+      incentives, autonomous agents, hardware badges, game design, tabletop RPGs and FPV drones.
+    </p>
+
+    <nav class="links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <section>
+      <h2>Work</h2>
+      {
+        work.map((w) => (
+          <article>
+            <h3>
+              {w.title} <span class="muted">{w.year}</span>
+            </h3>
+            <p>{w.summary}</p>
+            <video controls playsinline preload="none" poster={w.poster} src={w.video} />
+            <p class="links">
+              {w.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </p>
+          </article>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>Media</h2>
+      <div class="grid">
+        {
+          media.map((m) => (
+            <div>
+              {m.video ? (
+                <video controls playsinline preload="none" poster={m.poster} src={m.video} />
+              ) : (
+                <img src={m.image} alt={m.title} loading="lazy" />
+              )}
+              <h3>{m.title}</h3>
+              <p class="small muted">{m.note}</p>
+              <p class="small mono">
+                {m.date} · <a href={m.href}>view on X</a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="grid">
+        {
+          projects.map((p) => (
+            <div>
+              <Illustration name={p.art} />
+              <h3>
+                <a href={p.href}>{p.title}</a>
+              </h3>
+              <p class="small muted">{p.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Interests</h2>
+      <div class="grid">
+        {
+          interests.map((i) => (
+            <div>
+              <Illustration name={i.art} />
+              <h3>{i.title}</h3>
+              <p class="small muted">{i.summary}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <ul class="plain">
+        {
+          experience.map((e) => (
+            <li>
+              <span>
+                {e.role}, {e.org}
+              </span>
+              <span class="muted">{e.period}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tweets</h2>
+      {
+        tweets.map((t) => (
+          <article class="tweet">
+            <p>{t.text}</p>
+            {t.image && <img src={t.image} alt="" loading="lazy" />}
+            <p class="mono muted">
+              {t.date} · {t.stats} · <a href={t.href}>view on X</a>
+            </p>
+          </article>
+        ))
+      }
+    </section>
+
+    <footer class="muted">esto mutatio</footer>
   </main>
-  <FooterColophon />
-  <MediaModal />
 </BaseLayout>
