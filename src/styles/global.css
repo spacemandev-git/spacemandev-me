@@ -111,9 +111,14 @@ a:hover {
 }
 
 img,
-video {
+video,
+iframe {
   display: block;
   width: 100%;
+}
+
+iframe.shot {
+  aspect-ratio: 16 / 9;
 }
 
 strong {
@@ -226,12 +231,18 @@ strong {
 h1 {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  /* "SPACEMANDEV" is ~8.25em wide in Archivo Black: scale with the column so it never wraps */
+  font-size: min(6.5rem, 11.6cqi);
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  text-shadow: -5px 0 0 var(--cyan), 5px 0 0 var(--magenta);
-  word-break: break-word;
+  text-shadow: -0.05em 0 0 var(--cyan), 0.05em 0 0 var(--magenta);
+  white-space: nowrap;
+}
+
+.hero-text {
+  min-width: 0;
+  container-type: inline-size;
 }
 
 .lede {

@@ -35,7 +35,15 @@ const work = [
   },
 ];
 
-const projects = [
+type Project = {
+  title: string;
+  summary: string;
+  href: string;
+  art?: 'risk-legacy' | 'runeschool' | 'futarchy';
+  youtube?: string;
+};
+
+const projects: Project[] = [
   {
     title: 'Risk Legacy for Foundry VTT',
     summary: 'Rules-enforced Risk Legacy campaigns with persistent scars and LLM bots.',
@@ -54,7 +62,14 @@ const projects = [
     href: 'https://github.com/spacemandev-git/stinky-onions',
     art: 'futarchy',
   },
-] as const;
+  {
+    title: 'Battleshots',
+    summary:
+      'Live-action Battleships: ships sit in plain sight on two 50ft grids and you sink them by landing ball shots, beer-pong style. Filmed with a Mavic Air.',
+    href: 'https://www.youtube.com/watch?v=OVzKdbZLSJk',
+    youtube: 'OVzKdbZLSJk',
+  },
+];
 
 const media = [
   { title: 'Did you get your badge yet?', note: 'Breakpoint 2026 badge teaser', date: 'Nov 2026', video: '/media/bp-badge-hype.mp4', poster: '/media/bp-badge-hype-poster.jpg', href: 'https://x.com/solana_devs/status/2121588005085323560' },
@@ -163,9 +178,21 @@ const experience = [
         {
           projects.map((p) => (
             <div class="card">
-              <div class="shot art">
-                <Illustration name={p.art} />
-              </div>
+              {p.youtube ? (
+                <iframe
+                  class="shot"
+                  src={`https://www.youtube-nocookie.com/embed/${p.youtube}`}
+                  title={p.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                />
+              ) : (
+                <div class="shot art">
+                  <Illustration name={p.art!} />
+                </div>
+              )}
               <h3>
                 <a href={p.href}>{p.title}</a>
               </h3>
