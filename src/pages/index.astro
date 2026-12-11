@@ -92,54 +92,62 @@ const experience = [
 
 <BaseLayout>
   <main>
-    <header class="intro">
-      <img src="/media/avatar.jpg" alt="" width="72" height="72" />
-      <div>
-        <h1>spacemandev</h1>
-        <p class="muted">Dev Bharel · Chicago</p>
+    <header class="hero">
+      <span class="block block-yellow" aria-hidden="true"></span>
+      <span class="block block-red" aria-hidden="true"></span>
+      <span class="block block-green" aria-hidden="true"></span>
+      <div class="hero-inner">
+        <figure class="avatar">
+          <img src="/media/avatar.jpg" alt="" width="160" height="160" />
+        </figure>
+        <div class="hero-text">
+          <p class="kicker">issue #01 · Chicago · Dev Bharel</p>
+          <h1 class="ca" data-text="spacemandev">spacemandev</h1>
+          <p class="lede">
+            AI Developer Relations at Solana Foundation and Onion Architect at Onion DAO. Into
+            decentralized incentives, autonomous agents, hardware badges, game design, tabletop RPGs
+            and FPV drones.
+          </p>
+          <nav class="links stickers">
+            {links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </nav>
+        </div>
       </div>
+      <div class="glitch-bar" aria-hidden="true"></div>
     </header>
 
-    <p>
-      AI Developer Relations at Solana Foundation and Onion Architect at Onion DAO. Into decentralized
-      incentives, autonomous agents, hardware badges, game design, tabletop RPGs and FPV drones.
-    </p>
-
-    <nav class="links">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    </nav>
-
     <section>
-      <h2>Work</h2>
+      <h2 class="tape tape-yellow">Work</h2>
       {
         work.map((w) => (
-          <article>
-            <h3>
-              {w.title} <span class="muted">{w.year}</span>
-            </h3>
-            <p>{w.summary}</p>
-            <video controls playsinline preload="none" poster={w.poster} src={w.video} />
-            <p class="links">
-              {w.links.map((l) => <a href={l.href}>{l.label}</a>)}
-            </p>
+          <article class="work card">
+            <div class="work-text">
+              <h3 class="ca">{w.title}</h3>
+              <p class="stamp">{w.year}</p>
+              <p>{w.summary}</p>
+              <p class="links stickers">
+                {w.links.map((l) => <a href={l.href}>{l.label}</a>)}
+              </p>
+            </div>
+            <video class="shot" controls playsinline preload="none" poster={w.poster} src={w.video} />
           </article>
         ))
       }
     </section>
 
     <section>
-      <h2>Media</h2>
-      <div class="grid">
+      <h2 class="tape tape-red">Media</h2>
+      <div class="grid collage">
         {
           media.map((m) => (
-            <div>
+            <div class="card">
               {m.video ? (
-                <video controls playsinline preload="none" poster={m.poster} src={m.video} />
+                <video class="shot" controls playsinline preload="none" poster={m.poster} src={m.video} />
               ) : (
-                <img src={m.image} alt={m.title} loading="lazy" />
+                <img class="shot" src={m.image} alt={m.title} loading="lazy" />
               )}
               <h3>{m.title}</h3>
-              <p class="small muted">{m.note}</p>
+              <p class="small">{m.note}</p>
               <p class="small mono">
                 {m.date} · <a href={m.href}>view on X</a>
               </p>
@@ -150,16 +158,18 @@ const experience = [
     </section>
 
     <section>
-      <h2>Projects</h2>
-      <div class="grid">
+      <h2 class="tape tape-green">Projects</h2>
+      <div class="grid collage">
         {
           projects.map((p) => (
-            <div>
-              <Illustration name={p.art} />
+            <div class="card">
+              <div class="shot art">
+                <Illustration name={p.art} />
+              </div>
               <h3>
                 <a href={p.href}>{p.title}</a>
               </h3>
-              <p class="small muted">{p.summary}</p>
+              <p class="small">{p.summary}</p>
             </div>
           ))
         }
@@ -167,14 +177,16 @@ const experience = [
     </section>
 
     <section>
-      <h2>Interests</h2>
-      <div class="grid">
+      <h2 class="tape tape-yellow">Interests</h2>
+      <div class="grid collage grid-4">
         {
           interests.map((i) => (
-            <div>
-              <Illustration name={i.art} />
+            <div class="card">
+              <div class="shot art">
+                <Illustration name={i.art} />
+              </div>
               <h3>{i.title}</h3>
-              <p class="small muted">{i.summary}</p>
+              <p class="small">{i.summary}</p>
             </div>
           ))
         }
@@ -182,15 +194,15 @@ const experience = [
     </section>
 
     <section>
-      <h2>Experience</h2>
-      <ul class="plain">
+      <h2 class="tape tape-red">Experience</h2>
+      <ul class="plain card ledger">
         {
           experience.map((e) => (
             <li>
               <span>
-                {e.role}, {e.org}
+                <strong>{e.role}</strong>, {e.org}
               </span>
-              <span class="muted">{e.period}</span>
+              <span class="mono">{e.period}</span>
             </li>
           ))
         }
@@ -198,20 +210,25 @@ const experience = [
     </section>
 
     <section>
-      <h2>Tweets</h2>
-      {
-        tweets.map((t) => (
-          <article class="tweet">
-            <p>{t.text}</p>
-            {t.image && <img src={t.image} alt="" loading="lazy" />}
-            <p class="mono muted">
-              {t.date} · {t.stats} · <a href={t.href}>view on X</a>
-            </p>
-          </article>
-        ))
-      }
+      <h2 class="tape tape-green">Tweets</h2>
+      <div class="tweets">
+        {
+          tweets.map((t) => (
+            <article class="tweet card">
+              <p>{t.text}</p>
+              {t.image && <img class="shot" src={t.image} alt="" loading="lazy" />}
+              <p class="mono">
+                {t.date} · {t.stats} · <a href={t.href}>view on X</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
     </section>
 
-    <footer class="muted">esto mutatio</footer>
+    <footer>
+      <div class="glitch-bar" aria-hidden="true"></div>
+      <p class="ca" data-text="esto mutatio">esto mutatio</p>
+    </footer>
   </main>
 </BaseLayout>
