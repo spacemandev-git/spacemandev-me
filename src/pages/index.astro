@@ -41,9 +41,19 @@ type Project = {
   href: string;
   art?: 'risk-legacy' | 'runeschool' | 'futarchy';
   youtube?: string;
+  video?: string;
+  poster?: string;
 };
 
 const projects: Project[] = [
+  {
+    title: 'Brass Meridian',
+    summary:
+      'A post-quantum strategy game on Solana: launch fleets between floating islands. My take on what Dark Forest did for ZK proofs, but for Post-Quantum Cryptography.',
+    href: 'https://x.com/spacemandev/status/2132567114087109080',
+    video: '/media/brass-meridian.mp4',
+    poster: '/media/brass-meridian-poster.jpg',
+  },
   {
     title: 'Risk Legacy for Foundry VTT',
     summary: 'Rules-enforced Risk Legacy campaigns with persistent scars and LLM bots.',
@@ -188,6 +198,8 @@ const experience = [
                   referrerpolicy="strict-origin-when-cross-origin"
                   allowfullscreen
                 />
+              ) : p.video ? (
+                <video class="shot" controls playsinline preload="none" poster={p.poster} src={p.video} />
               ) : (
                 <div class="shot art">
                   <Illustration name={p.art!} />
