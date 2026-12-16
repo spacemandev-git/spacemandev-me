@@ -39,7 +39,8 @@ type Project = {
   title: string;
   summary: string;
   href: string;
-  art?: 'risk-legacy' | 'runeschool' | 'futarchy' | 'dogpark';
+  art?: 'risk-legacy' | 'runeschool' | 'futarchy';
+  image?: string;
   youtube?: string;
   video?: string;
   poster?: string;
@@ -59,7 +60,7 @@ const projects: Project[] = [
     summary:
       'Community hosting on atproto: each community gets its own app with groups, posts, polls, ticketed events and end-to-end encrypted chat. Self-host it and deployments federate.',
     href: 'https://github.com/spacemandev-git/dogpark',
-    art: 'dogpark',
+    image: '/media/dogpark-logo.png',
   },
   {
     title: 'Risk Legacy for Foundry VTT',
@@ -205,6 +206,8 @@ const experience = [
                   referrerpolicy="strict-origin-when-cross-origin"
                   allowfullscreen
                 />
+              ) : p.image ? (
+                <img class="shot" src={p.image} alt={`${p.title} logo`} loading="lazy" />
               ) : p.video ? (
                 <video class="shot" controls playsinline preload="none" poster={p.poster} src={p.video} />
               ) : (
