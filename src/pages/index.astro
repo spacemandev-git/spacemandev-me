@@ -39,7 +39,7 @@ type Project = {
   title: string;
   summary: string;
   href: string;
-  art?: 'risk-legacy' | 'runeschool' | 'futarchy';
+  art?: 'risk-legacy' | 'runeschool' | 'futarchy' | 'dogpark';
   youtube?: string;
   video?: string;
   poster?: string;
@@ -53,6 +53,13 @@ const projects: Project[] = [
     href: 'https://x.com/spacemandev/status/2132567114087109080',
     video: '/media/brass-meridian.mp4',
     poster: '/media/brass-meridian-poster.jpg',
+  },
+  {
+    title: 'Dog Park',
+    summary:
+      'Community hosting on atproto: each community gets its own app with groups, posts, polls, ticketed events and end-to-end encrypted chat. Self-host it and deployments federate.',
+    href: 'https://github.com/spacemandev-git/dogpark',
+    art: 'dogpark',
   },
   {
     title: 'Risk Legacy for Foundry VTT',

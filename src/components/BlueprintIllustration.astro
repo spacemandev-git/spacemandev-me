@@ -9,7 +9,8 @@ interface Props {
     | 'fpv-drone'
     | 'game-design'
     | 'incentives'
-    | 'tabletop';
+    | 'tabletop'
+    | 'dogpark';
   class?: string;
 }
 
@@ -1043,6 +1044,96 @@ const { name, class: className } = Astro.props;
       })}
       <text x="0" y="-2" class="bp-mono bp-micro bp-muted">CAMPAIGN TURN TRACK</text>
     </g>
+  </svg>
+)}
+
+{name === 'dogpark' && (
+  <svg
+    class:list={['bp-svg', className]}
+    viewBox="0 0 360 190"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Federation schematic of Dog Park: the dogpark.space deployment hosting fenced community plots with web, PDS and groups services, linked by a dashed atproto federation line to a self-hosted server, with an end-to-end encrypted chat padlock"
+  >
+    <defs>
+      <marker id="bp-dp-arr" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+        <path d="M 0 0.8 L 5.5 3 L 0 5.2 z" fill="var(--emerald)" />
+      </marker>
+      <g id="bp-dp-paw">
+        <ellipse cx="0" cy="2.2" rx="3" ry="2.4" />
+        <circle cx="-3.4" cy="-1.6" r="1.1" />
+        <circle cx="-1.2" cy="-3.4" r="1.1" />
+        <circle cx="1.2" cy="-3.4" r="1.1" />
+        <circle cx="3.4" cy="-1.6" r="1.1" />
+      </g>
+    </defs>
+
+    <rect x="0" y="0" width="360" height="190" fill="var(--bg-base)" />
+    <rect x="8" y="8" width="344" height="174" fill="none" stroke="var(--slate-800)" stroke-width="1" />
+
+    <!-- Header -->
+    <text x="16" y="21" class="bp-mono bp-accent">DOG PARK // FEDERATED GROUPS</text>
+    <text x="344" y="21" text-anchor="end" class="bp-mono bp-micro bp-muted">atproto · MIT</text>
+
+    <!-- dogpark.space deployment -->
+    <rect x="18" y="32" width="196" height="128" rx="4" fill="var(--bg-base)" stroke="var(--emerald)" stroke-width="1.2" />
+    <text x="26" y="44" class="bp-mono bp-micro bp-accent">DOGPARK.SPACE</text>
+    <text x="206" y="44" text-anchor="end" class="bp-mono bp-micro bp-muted">FLY · IAD</text>
+
+    <!-- Community plots (fenced parks) -->
+    {[
+      { x: 26, slug: 'chess.', n: 42 },
+      { x: 89, slug: 'runclub.', n: 118 },
+      { x: 152, slug: 'onion.', n: 307 },
+    ].map((c, i) => (
+      <g>
+        <rect x={c.x} y="52" width="56" height="58" rx="2" fill="none" stroke="var(--slate-600)" stroke-width="0.9" stroke-dasharray="3 1.5" />
+        <g stroke="var(--slate-800)" stroke-width="0.7">
+          <line x1={c.x + 4} y1="60" x2={c.x + 52} y2="60" />
+          <line x1={c.x + 4} y1="102" x2={c.x + 52} y2="102" />
+        </g>
+        <use href="#bp-dp-paw" x={c.x + 28} y="80" fill={i === 1 ? 'var(--emerald-bright)' : 'var(--emerald-dim, #2b7a61)'} class={i === 1 ? 'bp-pulse-2' : undefined} />
+        <text x={c.x + 28} y="58" text-anchor="middle" class="bp-mono bp-micro bp-bright">{c.slug}</text>
+        <text x={c.x + 28} y="108" text-anchor="middle" class="bp-mono bp-micro bp-muted">{c.n} members</text>
+      </g>
+    ))}
+
+    <!-- Services row -->
+    {[
+      { x: 26, label: 'WEB' },
+      { x: 89, label: 'PDS' },
+      { x: 152, label: 'GROUPS' },
+    ].map((s) => (
+      <g>
+        <line x1={s.x + 28} y1="110" x2={s.x + 28} y2="124" stroke="var(--slate-600)" stroke-width="0.7" stroke-dasharray="1.5 1.5" />
+        <rect x={s.x} y="124" width="56" height="14" rx="2" fill="var(--bg-base)" stroke="var(--emerald-dim, #2b7a61)" stroke-width="0.8" />
+        <text x={s.x + 28} y="133.5" text-anchor="middle" class="bp-mono bp-micro bp-accent">{s.label}</text>
+      </g>
+    ))}
+    <text x="26" y="152" class="bp-mono bp-micro bp-muted">&lt;slug&gt;.dogpark.space · or your own domain</text>
+
+    <!-- Federation link -->
+    <path d="M 216 86 C 236 86, 242 92, 262 92" fill="none" stroke="var(--emerald)" stroke-width="1.2" stroke-dasharray="4 3" class="bp-flow" marker-start="url(#bp-dp-arr)" marker-end="url(#bp-dp-arr)" />
+    <text x="239" y="78" text-anchor="middle" class="bp-mono bp-micro bp-accent">FEDERATE</text>
+
+    <!-- Self-hosted deployment -->
+    <rect x="264" y="56" width="80" height="74" rx="4" fill="var(--bg-base)" stroke="var(--slate-400)" stroke-width="1" />
+    <text x="270" y="67" class="bp-mono bp-micro bp-bright">YOUR.SERVER</text>
+    <rect x="272" y="74" width="64" height="30" rx="2" fill="none" stroke="var(--slate-600)" stroke-width="0.9" stroke-dasharray="3 1.5" />
+    <use href="#bp-dp-paw" x="304" y="90" fill="var(--slate-400)" />
+    <rect x="272" y="110" width="64" height="13" rx="2" fill="var(--bg-base)" stroke="var(--slate-600)" stroke-width="0.8" />
+    <text x="304" y="119" text-anchor="middle" class="bp-mono bp-micro bp-muted">DOCKER</text>
+
+    <!-- E2EE chat padlock -->
+    <g transform="translate(296 146)">
+      <path d="M -4 0 L -4 -4 A 4 4 0 0 1 4 -4 L 4 0" fill="none" stroke="var(--emerald-bright)" stroke-width="1.1" />
+      <rect x="-6" y="0" width="12" height="9" rx="1.5" fill="var(--bg-base)" stroke="var(--emerald-bright)" stroke-width="1.1" />
+      <circle cx="0" cy="4.5" r="1.2" fill="var(--emerald-bright)" class="bp-pulse-1" />
+    </g>
+    <text x="304" y="165" text-anchor="middle" class="bp-mono bp-micro bp-accent">E2EE CHAT</text>
+
+    <!-- Footer legend -->
+    <text x="16" y="176" class="bp-mono bp-micro bp-muted">GROUPS · POSTS · POLLS · EVENTS · TICKETS · WEB / iOS / ANDROID</text>
   </svg>
 )}
 
